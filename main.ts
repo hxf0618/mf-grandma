@@ -11,6 +11,12 @@ const ENTRY =
   "bounties. Everyone watches the judging out in the open, and the best " +
   "ones win real prize money — a blue ribbon that pays the bills!";
 
+// The bounty caps the entry at 280 characters: fail loudly instead of
+// silently submitting an over-long line.
+if (ENTRY.length > 280) {
+  throw new Error(`entry is ${ENTRY.length} characters, over the 280 cap`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
